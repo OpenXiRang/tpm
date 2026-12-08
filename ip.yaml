@@ -1,0 +1,45 @@
+name: tpm
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: tpm-xirang-bsv
+  display_name: TPM 2.0 TIS MMIO controller
+  summary: QEMU tpm-tis compatible TPM 2.0 locality, status, FIFO, RNG, and PCR engine.
+  category: security
+  subcategories:
+  - tpm
+  ip_family: tpm
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params: {}
+features: {}
+test:
+  unused:
+  - access_wr
+  - data_fifo_wr
+  - int_status_wr
+  - sts_wr
+emit:
+- kind: bsv
+  package: Tpm
+  module: mkTpm
+  config_type: TpmCfg
+  interface: TpmIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

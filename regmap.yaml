@@ -1,0 +1,45 @@
+ip: tpm
+contract: { aw: 8, dw: 32 }
+base: 0x10017000
+size: 0x100
+regs:
+  - name: access
+    offset: 0x00
+    desc: TPM_ACCESS locality arbitration
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 128 }]
+  - name: int_enable
+    offset: 0x08
+    desc: TPM interrupt enable
+    fields: [{ name: en, bits: "0:0", sw: rw, hw: r, reset: 0 }]
+  - name: int_status
+    offset: 0x10
+    desc: TPM interrupt status (W1C)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: sts
+    offset: 0x18
+    desc: TPM_STS commandReady(bit6), tpmGo(bit5), dataAvail(bit4), stsValid(bit7)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 192 }]
+  - name: data_fifo
+    offset: 0x24
+    desc: TPM command/response FIFO word port
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: pcr0
+    offset: 0x28
+    desc: PCR0 32-bit digest window
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: did_vid
+    offset: 0x2C
+    desc: TPM vendor and device ID
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
